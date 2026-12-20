@@ -1,0 +1,42 @@
+[
+  {
+    "file": "README.md",
+    "contains": "!/root/supported-label.svg",
+    "before": 1,
+    "after": 1,
+    "lines": [
+      "> **非官方中文译本**：本仓库是 [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)（作者 Shayan Rais，MIT 许可）的简体中文翻译，与原作者和 Anthropic 均无关联。<br>",
+      "> 内容同步自上游 commit [{{sha7}}](https://github.com/shanraisshan/claude-code-best-practice/commit/{{sha}})（{{date}}）。上方“updated with Claude Code”徽章显示的是上游的更新时间。<br>",
+      "> 这里只收录核心手册，赞助位与部分第三方内容没有带入，详见 [TRANSLATION.md](TRANSLATION.md)；同步记录见 [SYNC.md](SYNC.md)。"
+    ],
+    "note": "上游的赞助位（Disrupt、Articos）替换为译本声明"
+  },
+  {
+    "file": "README.md",
+    "contains": "do let me know at",
+    "before": 0,
+    "after": 0,
+    "lines": [
+      "*如果你有答案，欢迎到[上游仓库](https://github.com/shanraisshan/claude-code-best-practice/issues)告诉作者。*"
+    ],
+    "note": "原作者的个人邮箱改为指向上游 issue"
+  },
+  {
+    "file": "README.md",
+    "contains": "## Extras",
+    "before": 0,
+    "after": 6,
+    "lines": null,
+    "mark": "作者的个人资质徽章与社群邀请",
+    "note": "Extras 一节：作者个人资质徽章、培训链接和 WhatsApp 社群"
+  },
+  {
+    "file": "README.md",
+    "contains": "!/tags/sponsor-heart.svg",
+    "before": 0,
+    "after": 6,
+    "lines": null,
+    "mark": "赞助入口与付费广告位",
+    "note": "Sponsor My Work 一节：赞助链接与 header 广告位招租"
+  }
+]

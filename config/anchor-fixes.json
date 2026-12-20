@@ -1,0 +1,22 @@
+[
+  {
+    "file": "README.md",
+    "from": "#-tips-and-tricks",
+    "to": "#-tips-and-tricks-*"
+  },
+  {
+    "file": "README.md",
+    "from": "#-tips-and-tricks-83",
+    "to": "#-tips-and-tricks-*"
+  },
+  {
+    "file": "README.md",
+    "from": "best-practice/claude-settings.md#plans-directory",
+    "to": "best-practice/claude-settings.md#plans--memory-directories"
+  },
+  {
+    "file": "best-practice/claude-cli-startup-flags.md",
+    "from": "./claude-settings.md#environment-variables",
+    "to": "./claude-settings.md#environment-variables-via-env"
+  }
+]

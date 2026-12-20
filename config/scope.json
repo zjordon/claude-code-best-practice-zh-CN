@@ -1,0 +1,25 @@
+{
+  "include": [
+    "README.md",
+    "best-practice/**/*.md",
+    "reports/**/*.md",
+    "tips/**/*.md",
+    "implementation/**/*.md",
+    "orchestration-workflow/**/*.md",
+    "tutorial/**/*.md",
+    "development-workflows/**/*.md",
+    "agent-teams/**/*.md"
+  ],
+  "exclude": [
+    "reports/claude-spinner-verbs-and-tips.md"
+  ],
+  "never": [
+    "videos/**",
+    "changelog/**",
+    "presentation/**",
+    "video-studio/**",
+    ".claude/**",
+    ".codex/**",
+    "reports/claude-spinner-verbs-and-tips.md"
+  ]
+}
