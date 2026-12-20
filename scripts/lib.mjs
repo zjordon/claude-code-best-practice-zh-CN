@@ -488,13 +488,18 @@ export function overrideRanges(file, srcLines) {
 
 // GitHub 根据标题文本生成锚点的规则
 export function ghSlug(text) {
-  return text
-    .replace(/!?\[([^\]\n]*)\]\([^)\n]*\)/g, "$1")
-    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu, "")
+  // 图片不产生文字；HTML 标签只在代码段之外剥离：代码段里的 <name> 是字面量，GitHub 会保留
+  const plain = text
+    .replace(/!\[[^\]\n]*\]\([^)\n]*\)/g, "")
+    .replace(/\[([^\]\n]*)\]\([^)\n]*\)/g, "$1")
+    .split(/(`[^`\n]*`)/)
+    .map((part) => (part.startsWith("`") ? part.slice(1, -1) : part.replace(/<[!/a-z][^>]*>/gi, "")))
+    .join("");
+  // 只留字母、数字、变音符号、连接符、连字符和空格，空格变成连字符（GitHub 的做法）
+  return plain
     .toLowerCase()
-    .replace(/<[!/a-z][^>]*>/gi, "")
-    .replace(/[\u2000-\u206F\u2E00-\u2E7F\\'!"#$%&()*+,./:;<=>?@\[\]^`{|}~]/g, "")
-    .replace(/\s/g, "-");
+    .replace(/[^\p{L}\p{N}\p{M}\p{Pc}\- ]/gu, "")
+    .replace(/ /g, "-");
 }
 
 export function scanHeadings(lines) {
