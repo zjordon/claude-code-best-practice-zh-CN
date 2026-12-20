@@ -89,10 +89,12 @@ function fullMode() {
   const repoSet = new Set(repoFiles);
   const tree = lsTree(sha);
 
+  // 本仓库自己的 skill 入口放在 .claude/skills/ 下，不算违规；上游同路径的文件仍然不许出现
+  const ownSkill = /^\.claude\/skills\//;
   for (const g of readScopeConfig().never) {
     const re = globToRegExp(g);
     for (const f of repoFiles) {
-      if (re.test(f)) {
+      if (re.test(f) && !(ownSkill.test(f) && !tree.has(f))) {
         console.log(`× 约定不收录的文件出现在仓库里：${f}`);
         totalProblems++;
       }

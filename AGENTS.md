@@ -42,6 +42,8 @@ node scripts/check-translation.mjs
 
 按 [sync-upstream skill](.agents/skills/sync-upstream/SKILL.md) 的步骤做。要点：`node scripts/sync.mjs --apply` 会把 star 数、徽章时间戳这类机械变化直接套到译文上，并列出真正需要翻译的改动；处理完后用 `node scripts/sync.mjs --finish` 收尾。不要用 git merge 或 cherry-pick 去合并上游。
 
+skill 的正本在 `.agents/skills/sync-upstream/SKILL.md`。`.claude/skills/sync-upstream/SKILL.md` 是给 Claude Code 发现用的入口，只指向正本；改流程时改正本。
+
 ## 脚本
 
 | 脚本 | 用途 |
@@ -49,7 +51,7 @@ node scripts/check-translation.mjs
 | `check-translation.mjs` | 校验。不带参数校验整个仓库；带片段 ID 时校验 `.work/out/` 里的片段 |
 | `postprocess.mjs` | 后处理，见上 |
 | `sync.mjs` | 同步上游：检测、机械套用、生成待办、收尾 |
-| `chunk.mjs` | 把大文件切成按行对齐的片段，分批翻译后再拼装 |
+| `chunk.mjs` | 把大文件切成按行对齐的片段，分批翻译后再拼装。`--assemble` 会用 `.work/out/` 里的片段整体覆盖对应的文件，只用于翻译新增的大文件，不要对已有的译文重跑 |
 
 脚本通过 `.upstream/` 目录里的 git 对象读取上游原文，这个目录不入库。第一次使用时先建好它：
 
@@ -58,3 +60,8 @@ git clone --depth 1 --single-branch --filter=blob:limit=1m --no-checkout https:/
 ```
 
 `.work/` 是临时工作目录，同样不入库，可以随时删除。
+
+## 换了终端或 agent
+
+- 脚本在 Windows 上默认把输出转成 GBK。如果看到乱码，在命令前加 `CCB_UTF8=1`。
+- 重新克隆或换了机器之后，`.upstream/` 要按上面的命令重建，脚本才能读到上游原文。
