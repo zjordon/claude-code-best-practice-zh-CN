@@ -30,7 +30,7 @@ export const FORBIDDEN = [
   ["buy.polar.sh", "赞助入口"],
   ["disrupt.com", "赞助商链接"],
   ["articos.com", "赞助商链接"],
-  ["shanraisshan@gmail.com", "作者个人邮箱"],
+  ["shanraisshan@", "作者个人邮箱"],
   ["chat.whatsapp.com", "作者的社群邀请链接"],
   ["anthropic.skilljar.com", "作者的个人资质与培训链接"],
   ["claude.com/contact-sales/claude-for-oss", "作者的个人资质徽章"],
