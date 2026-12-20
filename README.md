@@ -1,7 +1,7 @@
 # Claude Code 最佳实践（简体中文版）
 从 vibe coding 到 agentic engineering —— 练得越多，Claude 越完美
 
-![已使用 Claude Code 更新](https://img.shields.io/badge/updated_with_Claude_Code-Dec%2019%2C%202026%209%3A36%20AM%20PKT-white?style=flat&labelColor=555) <a href="https://github.com/shanraisshan/claude-code-best-practice/stargazers"><img src="https://img.shields.io/github/stars/shanraisshan/claude-code-best-practice?style=flat&label=%E2%98%85&labelColor=555&color=white" alt="GitHub 星标"></a><br>
+![已使用 Claude Code 更新](https://img.shields.io/badge/updated_with_Claude_Code-Dec%2020%2C%202026%208%3A03%20AM%20PKT-white?style=flat&labelColor=555) <a href="https://github.com/shanraisshan/claude-code-best-practice/stargazers"><img src="https://img.shields.io/github/stars/shanraisshan/claude-code-best-practice?style=flat&label=%E2%98%85&labelColor=555&color=white" alt="GitHub 星标"></a><br>
 
 [![最佳实践](!/tags/best-practice.svg)](best-practice/) [![已实现](!/tags/implemented.svg)](implementation/) [![编排工作流](!/tags/orchestration-workflow.svg)](orchestration-workflow/orchestration-workflow.md) [![Claude](!/tags/claude.svg)](https://code.claude.com/docs) [![Boris](!/tags/boris-cherny.svg)](#-tips-and-tricks-84) [![社区](!/tags/community.svg)](#-subscribe) ![点击下方徽章查看实际来源](!/tags/click-badges.svg)<br>
 <img src="!/tags/a.svg" height="14"> = agent · <img src="!/tags/c.svg" height="14"> = 命令 · <img src="!/tags/s.svg" height="14"> = 技能
@@ -12,7 +12,7 @@
 </p>
 
 > **非官方中文译本**：本仓库是 [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)（作者 Shayan Rais，MIT 许可）的简体中文翻译，与原作者和 Anthropic 均无关联。<br>
-> 内容同步自上游 commit [33d3e28](https://github.com/shanraisshan/claude-code-best-practice/commit/33d3e286d8f5805b23b58bbe917aed1b1c60fbad)（2026-12-19）。上方“updated with Claude Code”徽章显示的是上游的更新时间。<br>
+> 内容同步自上游 commit [64e7f80](https://github.com/shanraisshan/claude-code-best-practice/commit/64e7f801cc49d3322255ad349e5e2393c5eaf0d0)（2026-12-20）。上方“updated with Claude Code”徽章显示的是上游的更新时间。<br>
 > 这里只收录核心手册，赞助位与部分第三方内容没有带入，详见 [TRANSLATION.md](TRANSLATION.md)；同步记录见 [SYNC.md](SYNC.md)。
 
 <p align="center">
@@ -174,7 +174,7 @@ claude
 
 | 名称 | ★ | <img src="!/tags/s.svg" height="14"> |
 |------|---|---|
-| [mattpocock/skills](https://github.com/mattpocock/skills) | 352k | 30 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 353k | 30 |
 | [anthropics/skills](https://github.com/anthropics/skills) | 210k | 19 |
 | [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 67k | 8 |
 | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | 61k | 177 |
