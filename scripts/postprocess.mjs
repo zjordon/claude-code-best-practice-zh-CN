@@ -28,6 +28,7 @@ import {
   ensureAnchors,
   ensureDir,
   fenceMap,
+  carriedFlags,
 } from "./lib.mjs";
 
 function main(targets) {
@@ -60,6 +61,9 @@ function main(targets) {
     const { indices, reports } = overrideRanges(file, src);
     const need = required.get(file) ?? new Map();
     const { inside } = fenceMap(src);
+    // 跨行代码的续行，上游和译文各自判断
+    const srcCarried = carriedFlags(src);
+    const zhCarried = carriedFlags(zh);
     let fileLinks = 0;
     let fileAnchors = 0;
     let fileStale = 0;
@@ -73,7 +77,7 @@ function main(targets) {
     const out = zh.map((line, i) => {
       if (indices.has(i)) return indices.get(i);
       if (inside[i]) return line; // 代码块里不动
-      let l = rewriteLine(file, line, sha);
+      let l = rewriteLine(file, line, sha, zhCarried[i]);
       if (l !== line) fileLinks++;
       if (need.has(i)) {
         const withAnchor = ensureAnchors(l, need.get(i));
@@ -81,14 +85,14 @@ function main(targets) {
         l = withAnchor;
       }
       // 上游没有、现在也不再需要的显式锚点（标题编号变化后留下的）去掉
-      const srcIds = new Set(analyze(src[i]).ids);
+      const srcIds = new Set(analyze(src[i], srcCarried[i]).ids);
       const kept = need.get(i) ?? new Set();
       const fresh = l.replace(/<a id="([^"]+)"><\/a>/g, (m, id) => (srcIds.has(id) || kept.has(id) ? m : ""));
       if (fresh !== l) {
         l = fresh;
         fileStale++;
       }
-      const a = analyze(l);
+      const a = analyze(l, zhCarried[i]);
       for (const t of a.targets) collect(t);
       for (const [, v] of a.attrs) collect(v);
       return l;
