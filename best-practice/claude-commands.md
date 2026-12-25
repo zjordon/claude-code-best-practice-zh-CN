@@ -1,6 +1,6 @@
 # 命令最佳实践
 
-![最后更新](https://img.shields.io/badge/Last_Updated-Dec%2019%2C%202026%2011%3A03%20AM%20PKT-white?style=flat&labelColor=555) ![版本](https://img.shields.io/badge/Claude_Code-v2.1.353-blue?style=flat&labelColor=555)<br>
+![最后更新](https://img.shields.io/badge/Last_Updated-Dec%2024%2C%202026%2011%3A03%20AM%20PKT-white?style=flat&labelColor=555) ![版本](https://img.shields.io/badge/Claude_Code-v2.1.358-blue?style=flat&labelColor=555)<br>
 [![已实现](https://img.shields.io/badge/Implemented-2ea44f?style=flat)](../implementation/claude-commands-implementation.md)
 
 Claude Code 命令——frontmatter 字段与官方内置斜杠命令。
@@ -25,15 +25,15 @@ Claude Code 命令——frontmatter 字段与官方内置斜杠命令。
 | `arguments` | string/list | 否 | 命名位置参数，用于在命令内容中做 `$name` 替换。接受空格分隔的字符串或 YAML 列表——名称按顺序映射到参数位置 |
 | `disable-model-invocation` | boolean | 否 | 设为 `true` 可阻止 Claude 自动调用此命令，同时也会阻止将其预加载进子代理，并阻止它在以该技能为提示词的会话级定时任务触发时运行。默认：`false` |
 | `user-invocable` | boolean | 否 | 设为 `false` 可从 `/` 菜单隐藏——该命令只作为背景知识。你输入 `/name` 时 Claude Code 也不会运行它。默认：`true` |
-| `paths` | string/list | 否 | 限制该技能何时激活的 glob 模式。接受逗号分隔的字符串或 YAML 列表。设置后，仅当处理的文件匹配这些模式时 Claude 才会自动加载该技能。模式相对于 Claude 的当前工作目录，该目录之外的文件不匹配 |
+| `paths` | string/list | 否 | 限制该技能何时激活的 glob 模式。接受逗号分隔的字符串或 YAML 列表。设置后，仅当处理的文件匹配这些模式时 Claude 才会自动加载该技能。写法与路径专属规则相同，相对于你的主工作目录。某些情况下改用 Claude 的当前目录 |
 | `allowed-tools` | string/list | 否 | 调用该技能的那一轮中 Claude 无需请求许可即可使用的工具。授权在你发送下一条消息时失效。接受空格或逗号分隔的字符串，或 YAML 列表 |
-| `disallowed-tools` | string/list | 否 | 此命令激活期间从 Claude 可用工具池中移除的工具。用于绝不应调用某些工具的自主型技能。接受空格或逗号分隔的字符串，或 YAML 列表。限制在你发送下一条消息时解除。只要还有其他工具在，就无法移除 `EndConversation` |
+| `disallowed-tools` | string/list | 否 | 此命令激活期间 Claude Code 会拒绝其调用的工具。用于绝不应调用某些工具的自主型技能。接受空格或逗号分隔的字符串，或 YAML 列表。不带 `context: fork` 时，该限制作用于命令调用之后 Claude 在当前轮次剩余部分发起的调用。只要还有其他工具在，就无法移除 `EndConversation` |
 | `model` | string | 否 | 该技能运行时使用的模型。用 `/name` 调用时生效——Claude 自动运行该技能时，会话保持当前模型。配合 `context: fork` 时，作为该次调用 fork 子代理的模型。会话模型在你下一条消息时恢复。接受与 `/model` 相同的取值，或用 `inherit` 保持当前激活的模型。被你组织的 `availableModels` 允许列表排除、或自动模式不支持的取值会被忽略，会话保持当前模型 |
 | `effort` | string | 否 | 该技能所在轮次的 effort 级别。仅对当前轮次的剩余部分生效。不会覆盖 `CLAUDE_CODE_EFFORT_LEVEL` 环境变量。配合 `context: fork` 时，设置该次调用 fork 子代理的 effort 级别。取值：`low`、`medium`、`high`、`xhigh`、`max`；可用级别取决于模型 |
 | `context` | string | 否 | 设为 `fork` 即在 fork 子代理上下文中运行 |
 | `agent` | string | 否 | 设置 `context: fork` 时使用哪种子代理类型 |
 | `background` | boolean | 否 | 仅在配合 `context: fork` 时生效。设为 `false` 可在调用该技能的那一轮中等待 fork 子代理的结果，而不是在后台运行。默认：`true` |
-| `shell` | string | 否 | `` !`command` `` 代码块使用的 shell——接受 `bash`（默认）或 `powershell`。PowerShell 工具在无 Git Bash 的 Windows 上默认开启；有 Git Bash 的 Windows 上，claude.ai 和 Console 账户默认开启；Bedrock、Agent Platform、Foundry 以及 macOS、Linux、WSL 上则需要 `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` |
+| `shell` | string | 否 | `` !`command` `` 代码块使用的 shell——接受 `bash` 或 `powershell`。默认为 `bash`；在无 Git Bash 的 Windows 上默认为 `powershell`。PowerShell 工具在无 Git Bash 的 Windows 上默认开启；有 Git Bash 的 Windows 上，claude.ai 和 Console 账户默认开启；Bedrock、Agent Platform、Foundry 以及 macOS、Linux、WSL 上则需要 `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` |
 | `metadata` | object | 否 | 自由格式的 YAML 映射，存放你自己的键值数据，由你自己的工具从 `SKILL.md` 读取。Claude Code 不处理其内容，且会丢弃非映射的值。不要把 `paths` 等保留字段名用作键 |
 | `license` | string | 否 | 按 [Agent Skills](https://agentskills.io) 规范说明技能所适用的许可证。Claude Code 接受该字段但不作处理 |
 | `compatibility` | string | 否 | 按 [Agent Skills](https://agentskills.io) 规范描述技能的环境要求，例如目标产品或系统前提。最多 500 个字符。Claude Code 接受该字段但不作处理 |
@@ -41,7 +41,7 @@ Claude Code 命令——frontmatter 字段与官方内置斜杠命令。
 
 ---
 
-## ![官方](../!/tags/official.svg) **（101）**
+## ![官方](../!/tags/official.svg) **（102）**
 
 | # | 命令 | 标签 | 说明 |
 |---|---------|-----|-------------|
@@ -102,7 +102,7 @@ Claude Code 命令——frontmatter 字段与官方内置斜杠命令。
 | 55 | `/skill-doctor` | ![扩展](https://img.shields.io/badge/Extensions-16A085?style=flat) | 显示每个技能占用的上下文和使用频率，方便你找出可以关闭的技能。需要 Claude Code v2.1.252 或更高版本，并开启 feature flag 拉取 |
 | 56 | `/skills` | ![扩展](https://img.shields.io/badge/Extensions-16A085?style=flat) | 列出可用技能。输入文字可按名称、描述或来源过滤。按 `t` 按 token 数排序。按 `Space` 或 `Enter` 循环切换技能对 Claude 和 `/` 菜单的可见性；`Esc` 保存并关闭。插件技能、设为 `disable-model-invocation: true` 的技能，以及被托管 `skillOverrides` 条目或 `--settings` 参数配置的技能无法切换 |
 | 57 | `/memory` | ![记忆](https://img.shields.io/badge/Memory-3498DB?style=flat) | 编辑 `CLAUDE.md` 文件、启用或禁用自动记忆、查看自动记忆条目 |
-| 58 | `/advisor [model\|off]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 启用或禁用 advisor 工具，它在任务的关键时刻咨询第二个模型获取指引。接受 `fable`、`opus`、`sonnet` 或完整的模型 ID。`fable` 需要 Fable 访问权限。不带参数时会打开选择器。在没有交互终端的会话中或通过 Remote Control 时，请把模型或 `off` 作为参数传入；在这些情况下不带参数时，命令会以文本打印当前的 advisor。这些形式需要 Claude Code v2.1.260 或更高版本 |
+| 58 | `/advisor [model\|off]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | advisor 已弃用，自 2027 年 1 月起将关闭。启用或禁用 advisor 工具，它在任务的关键时刻咨询第二个模型获取指引。接受 `fable`、`opus`、`sonnet` 或完整的模型 ID。`fable` 需要 Fable 访问权限 |
 | 59 | `/effort [level\|auto\|status\|ultracode [on\|off]]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 设置 effort 级别：`low` 到 `xhigh`、`max` 或 `auto`；`status` 打印当前级别。`ultracode` 或 `ultracode on` 为本会话开启 ultracode，`ultracode off` 关闭它；`ultracode` 键会持久保存。`max` 仅对当前会话生效。`on` 和 `off` 参数需要 Claude Code v2.1.284 或更高版本。如果在 Claude 工作时运行 `/effort`，请参阅新级别何时开始生效。v2.1.205 及以上版本支持在 `-p` 中使用 |
 | 60 | `/fast [on\|off]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 开关 Fast Mode。在 Claude 正在响应时运行，Claude Code 会立即切换 Fast Mode 而不等本轮结束，不过正在运行的那一轮仍按原速度完成。v2.1.242 之前，Claude Code 根据 feature flag 决定是中途执行该命令还是排队到本轮结束，在不拉取 feature flag 的会话中总是排队执行。在 `-p` 非交互模式下的可用性有限。 |
 | 61 | `/model [model]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 切换 AI 模型并保存为新会话的默认值。对支持的模型，可用左右方向键调整 effort 级别。不带参数时打开选择器；在某一行上按 `s` 可仅对当前会话切换。请参阅新模型何时开始生效。v2.1.242 之前，它可以等待执行。使用 `-p` 时需传入模型参数，且不会保存为你的默认值；需要 v2.1.205 或更高版本 |
@@ -114,38 +114,39 @@ Claude Code 命令——frontmatter 字段与官方内置斜杠命令。
 | 67 | `/review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--include-nits] [--include-pre-existing] [--max-findings n\|all\|default] [--stack] [pr#\|branch\|path]` | ![项目](https://img.shields.io/badge/Project-27AE60?style=flat) | `/code-review` 的别名：审查当前 diff，或你传入的 PR 编号、分支或路径，例如 `/review 1234`，并接受相同的 effort 级别和参数。要做深度云端审查，请使用 `/code-review ultra` |
 | 68 | `/security-review` | ![项目](https://img.shields.io/badge/Project-27AE60?style=flat) | 分析当前分支上的变更是否存在安全漏洞。审查你的分支与 origin 默认分支之间的 diff，识别注入、认证问题和数据暴露等风险。需要有 `origin` 远程；如果审查失败并报 `ambiguous argument` 错误，请参阅错误参考文档 |
 | 69 | `/ship:review` | ![项目](https://img.shields.io/badge/Project-27AE60?style=flat) | `/code-review` 的别名 |
-| 70 | `/team-onboarding` | ![项目](https://img.shields.io/badge/Project-27AE60?style=flat) | 根据你的 Claude Code 使用历史生成团队入职指南。Claude 会分析过去 30 天的会话、命令和 MCP 服务器使用情况，产出一份 markdown 指南，队友可将其作为第一条消息粘贴以快速完成配置。对 Team 和 Enterprise 套餐的 claude.ai 订阅者，还会返回一个分享链接，队友可在 Claude Code 中直接打开 |
+| 70 | `/team-onboarding` | ![项目](https://img.shields.io/badge/Project-27AE60?style=flat) | 根据你的 Claude Code 使用历史生成团队入职指南。Claude 会分析过去 30 天的会话、命令和 MCP 服务器使用情况，产出一份 markdown 指南，队友可将其作为第一条消息粘贴以快速完成配置。对 Team 和 Enterprise 套餐的 claude.ai 订阅者，还可能返回一个分享链接，队友可在 Claude Code 中直接打开 |
 | 71 | `/ultrareview [PR or branch]` | ![项目](https://img.shields.io/badge/Project-27AE60?style=flat) | 在云端沙箱中运行深度多 agent 代码审查。传入 PR 引用可审查该 pull request，或传入基准分支或提交来更改对比基准。首选调用方式是 `/code-review ultra`，`/ultrareview` 是它的别名。Pro、Max 和 Ultra 套餐包含 3 次免费运行，之后需要用量额度 |
 | 72 | `/autofix-pr [prompt]` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 启动一个云端会话，监视当前分支的 PR，并在 CI 失败或审查者留言时推送修复。用 `gh pr view` 从你检出的分支检测当前开启的 PR；要监视其他 PR，请先检出其分支。默认会告知云端会话修复每个 CI 失败和审查意见；传入提示词可给它不同的指示，例如 `/autofix-pr only fix lint and type errors`。需要 `gh` CLI 和云端会话访问权限 |
-| 73 | `/desktop` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 在 Claude Code Desktop 应用中继续当前会话。需要 Claude 订阅。支持的平台及最低版本请参阅 `/desktop` 的要求。别名：`/app` |
-| 74 | `/install-github-app` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 为仓库安装 Claude GitHub App，并可选设置 GitHub Actions 工作流和 secrets。会引导你选择仓库并完成集成配置。仅支持 github.com 仓库。当你仓库的 git remote 位于 gitlab.com 或 bitbucket.org 时，命令会打印一条提示并退出，而不是开始设置。要在 GitLab 流水线中运行 Claude Code，请参阅 [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd.md) |
-| 75 | `/install-slack-app` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 安装 Claude Slack 应用。会打开浏览器完成 OAuth 流程 |
-| 76 | `/mobile` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 显示二维码以下载 Claude 移动应用。别名：`/ios`、`/android` |
-| 77 | `/remote-control` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 让本会话可从 claude.ai 通过 Remote Control 远程控制。未登录时运行会打印 Remote Control 需要 claude.ai 订阅，并告诉你如何登录。别名：`/rc` |
-| 78 | `/remote-env` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 为你从 CLI 启动的云端会话选择默认云端环境 |
-| 79 | `/schedule [description]` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 创建、更新、列出或运行云端定时任务，此前称为例程（routine）。Claude 会以对话方式引导你完成设置。可询问某个定时任务近期的运行情况。别名：`/routines` |
-| 80 | `/teleport` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 把一个云端会话拉取到本终端。先打开选择器，然后加载对话。也可以用 `/tp`。需要 claude.ai 订阅 |
-| 81 | `/web-setup` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 使用本地 `gh` CLI 凭据连接你的 GitHub 账户，以便使用云端会话 |
-| 82 | `/artifacts` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 列出你拥有或与你共享的 artifact，然后可将其附加到会话、在浏览器中打开或复制其链接。在支持 artifact 的地方可用 |
-| 83 | `/background [prompt]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 把当前会话分离为后台 agent 运行，释放此终端。传入提示词可在分离前再发送一条指令。用 `claude agents` 监控该会话。要在本会话继续运行的同时把对话复制到新的后台会话，请用 `/fork`。当 `/ship` 或 `/steward` 监视进行中时，请参阅“监视期间的消息”。别名：`/bg` |
-| 84 | `/branch [name]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 在当前位置为当前对话创建一个分支，让你可以尝试不同方向而不丢失现有对话。会切换进该分支并保留原对话，可用 `/resume` 返回。要把副本作为独立的后台会话运行而不是切换进去，请用 `/fork`；要把支线任务交给一个能把结果汇报回本对话的子代理，请用 `/subtask` |
-| 85 | `/btw [question]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 就当前会话提一个支线问题，不会加入对话 |
-| 86 | `/cd <path>` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 把本会话移到新的工作目录，保留对话。输入部分路径可看到匹配的目录建议；按 `Tab` 接受。Claude Code 会从新目录应用哪些内容、`/cd` 与 `/add-dir` 有何区别，请参阅权限指南 |
-| 87 | `/clear [name]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 以空上下文开始新对话。传入名称可在 `/resume` 选择器中标记上一个对话。要在继续同一对话的同时释放上下文，请改用 `/compact`。用 `/resume` 恢复上一个对话，或在同一个 Claude Code 进程中从回退菜单的“上一个会话”条目恢复。别名：`/reset`、`/new` |
-| 88 | `/compact [instructions]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 通过总结迄今为止的对话来释放上下文。可选传入总结的侧重指令 |
-| 89 | `/exit` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 退出 CLI。在已挂接的后台会话中，此命令会分离会话，会话继续运行。别名：`/quit` |
-| 90 | `/fork [prompt]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 把当前对话复制到新的后台会话，你在这里继续工作。传入提示词后副本会立即开始处理；不传则在 agent 视图中等待它的第一条提示词。除非副本进行就地编辑，Claude Code 会指示它在修改代码前先创建自己的 worktree；这条隔离指令需要 Claude Code v2.1.221 或更高版本。要把支线任务交给结果会返回本对话的子代理，请用 `/subtask`；要自己切换进副本，请用 `/branch`。关闭 agent 视图时，`/fork` 会改为启动 fork 子代理 |
-| 91 | `/goal [condition\|clear]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 设定一个目标：Claude 会跨轮次持续工作，直到条件满足或目标因其他原因解除。不带参数时显示当前或最近达成的目标。`clear`、`stop`、`off`、`reset`、`none` 或 `cancel` 可提前移除生效中的目标 |
-| 92 | `/list-agents` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 列出 Claude 可以发消息的子代理、agent 团队成员和其他 Claude Code 会话，以及各自使用的名称。也可以用 `/peers`。团队成员行和显示本会话自身名称的首行需要 v2.1.239 或更高版本。仅在启用跨会话消息的地方可用 |
-| 93 | `/notifications` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 列出本会话的通知，例如即将过期的登录或需要登录的 MCP 服务器。正在逐步推出，请查看你的 `/` 菜单中是否有它。需要 Claude Code v2.1.348 或更高版本 |
-| 94 | `/recap` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 按需生成当前会话的一行摘要 |
-| 95 | `/rename [name]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 重命名当前会话并在提示词栏显示该名称。不传名称时根据对话历史自动生成。在非交互模式（`-p`）下也可用。Claude Code 会把新名称中的控制字符和不可见字符替换为空格，并将名称限制在 200 个字符以内。如果名称去掉不可见字符后为空，Claude Code 会拒绝并报 `That name is empty once invisible characters are removed. Usage: /rename <name>` |
-| 96 | `/restart` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 重启 Claude Code 并恢复本会话，同时应用已安装的更新。更新安装完成、页脚提示时运行。需要 Pro、Max 或 Ultra 套餐，以及 macOS 或 Linux 上的原生安装（不支持 WSL）。需要 Claude Code v2.1.288 或更高版本。别名：`/update` |
-| 97 | `/resume [session]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 按 ID 或名称恢复对话，或打开会话选择器。后台会话会带 `bg` 标记出现在选择器中。从选择器或按 ID、名称恢复仍在运行的会话时，会打开那个会话：你的当前对话转入后台，本终端挂接到正在运行的会话。在空提示词处按 `←` 可返回 agent 视图，那里也会列出你刚离开的对话。v2.1.285 之前，Claude Code 会拒绝并让你用 `claude attach` 打开会话或先停止它。别名：`/continue` |
-| 98 | `/rewind` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 把对话和/或代码回退到之前的某个时点，或从选定的消息开始总结。请参阅检查点（checkpointing）。别名：`/checkpoint`、`/undo` |
-| 99 | `/stop` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 停止你已挂接的后台会话，或你以 peek 回复方式将此命令发送给的后台会话；会话记录（transcript）和任何 worktree 都会保留。只想分离而不停止，请用 `/exit` 或按 `←` |
-| 100 | `/subtask <task>` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 启动一个 fork 子代理：一个继承完整对话的后台子代理，在你继续工作的同时处理该任务。完成后其结果会返回本对话。要把对话复制到独立的后台会话，请改用 `/fork`。关闭 agent 视图时，`/subtask` 不可用，`/fork` 会改为启动 fork 子代理 |
-| 101 | `/workflows` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 打开工作流进度视图，查看、暂停、恢复或保存运行中和已完成的工作流 |
+| 73 | `/big-bets [area or idea]` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 启动一个云端会话，找出最能为你赚钱或省钱的工作。正在逐步推出，请查看你的 `/` 菜单中是否有它。需要 Claude Code v2.1.354 或更高版本 |
+| 74 | `/desktop` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 在 Claude Code Desktop 应用中继续当前会话。支持的平台、登录方式及其最低版本请参阅 `/desktop` 的要求。别名：`/app` |
+| 75 | `/install-github-app` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 为仓库安装 Claude GitHub App，并可选设置 GitHub Actions 工作流和 secrets。会引导你选择仓库并完成集成配置。仅支持 github.com 仓库。当你仓库的 git remote 位于 gitlab.com 或 bitbucket.org 时，命令会打印一条提示并退出，而不是开始设置。要在 GitLab 流水线中运行 Claude Code，请参阅 [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd.md) |
+| 76 | `/install-slack-app` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 安装 Claude Slack 应用。会打开浏览器完成 OAuth 流程 |
+| 77 | `/mobile` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 显示二维码以下载 Claude 移动应用。别名：`/ios`、`/android` |
+| 78 | `/remote-control` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 让本会话可从 claude.ai 通过 Remote Control 远程控制。未登录时运行会打印 Remote Control 需要 claude.ai 订阅，并告诉你如何登录。别名：`/rc` |
+| 79 | `/remote-env` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 为你从 CLI 启动的云端会话选择默认云端环境 |
+| 80 | `/schedule [description]` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 创建、更新、列出或运行云端定时任务，此前称为例程（routine）。Claude 会以对话方式引导你完成设置。可询问某个定时任务近期的运行情况。别名：`/routines` |
+| 81 | `/teleport` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 把一个云端会话拉取到本终端。先打开选择器，然后加载对话。也可以用 `/tp`。需要 claude.ai 订阅 |
+| 82 | `/web-setup` | ![远程](https://img.shields.io/badge/Remote-5D6D7E?style=flat) | 使用本地 `gh` CLI 凭据连接你的 GitHub 账户，以便使用云端会话 |
+| 83 | `/artifacts` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 列出你拥有或与你共享的 artifact，然后可将其附加到会话、在浏览器中打开或复制其链接。在支持 artifact 的地方可用 |
+| 84 | `/background [prompt]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 把当前会话分离为后台 agent 运行，释放此终端。传入提示词可在分离前再发送一条指令。用 `claude agents` 监控该会话。要在本会话继续运行的同时把对话复制到新的后台会话，请用 `/fork`。当 `/ship` 或 `/steward` 监视进行中时，请参阅“监视期间的消息”。别名：`/bg` |
+| 85 | `/branch [name]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 在当前位置为当前对话创建一个分支，让你可以尝试不同方向而不丢失现有对话。会切换进该分支并保留原对话，可用 `/resume` 返回。要把副本作为独立的后台会话运行而不是切换进去，请用 `/fork`；要把支线任务交给一个能把结果汇报回本对话的子代理，请用 `/subtask` |
+| 86 | `/btw [question]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 就当前会话提一个支线问题，不会加入对话 |
+| 87 | `/cd <path>` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 把本会话移到新的工作目录，保留对话。输入部分路径可看到匹配的目录建议；按 `Tab` 接受。Claude Code 会从新目录应用哪些内容、`/cd` 与 `/add-dir` 有何区别，请参阅权限指南 |
+| 88 | `/clear [name]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 以空上下文开始新对话。传入名称可在 `/resume` 选择器中标记上一个对话。要在继续同一对话的同时释放上下文，请改用 `/compact`。用 `/resume` 恢复上一个对话，或在同一个 Claude Code 进程中从回退菜单的“上一个会话”条目恢复。别名：`/reset`、`/new` |
+| 89 | `/compact [instructions]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 通过总结迄今为止的对话来释放上下文。可选传入总结的侧重指令 |
+| 90 | `/exit` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 退出 CLI。在已挂接的后台会话中，此命令会分离会话，会话继续运行。别名：`/quit` |
+| 91 | `/fork [prompt]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 把当前对话复制到新的后台会话，你在这里继续工作。传入提示词后副本会立即开始处理；不传则在 agent 视图中等待它的第一条提示词。除非副本进行就地编辑，Claude Code 会指示它在修改代码前先创建自己的 worktree；这条隔离指令需要 Claude Code v2.1.221 或更高版本。要把支线任务交给结果会返回本对话的子代理，请用 `/subtask`；要自己切换进副本，请用 `/branch`。关闭 agent 视图时，`/fork` 会改为启动 fork 子代理 |
+| 92 | `/goal [condition\|clear]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 设定一个目标：Claude 会跨轮次持续工作，直到条件满足或目标因其他原因解除。不带参数时显示当前或最近达成的目标。`clear`、`stop`、`off`、`reset`、`none` 或 `cancel` 可提前移除生效中的目标 |
+| 93 | `/list-agents` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 列出 Claude 可以发消息的子代理、agent 团队成员和其他 Claude Code 会话，以及各自使用的名称。也可以用 `/peers`。团队成员行和显示本会话自身名称的首行需要 v2.1.239 或更高版本。仅在启用跨会话消息的地方可用 |
+| 94 | `/notifications` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 列出本会话的通知，例如即将过期的登录或需要登录的 MCP 服务器。正在逐步推出，请查看你的 `/` 菜单中是否有它。需要 Claude Code v2.1.348 或更高版本 |
+| 95 | `/recap` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 按需生成当前会话的一行摘要 |
+| 96 | `/rename [name]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 重命名当前会话并在提示词栏显示该名称。不传名称时根据对话历史自动生成。在非交互模式（`-p`）下也可用。Claude Code 会把新名称中的控制字符和不可见字符替换为空格，并将名称限制在 200 个字符以内。如果名称去掉不可见字符后为空，Claude Code 会拒绝并报 `That name is empty once invisible characters are removed. Usage: /rename <name>` |
+| 97 | `/restart` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 重启 Claude Code 并恢复本会话，同时应用已安装的更新。更新安装完成、页脚提示时运行。需要 Pro、Max 或 Ultra 套餐，以及 macOS 或 Linux 上的原生安装（不支持 WSL）。需要 Claude Code v2.1.288 或更高版本。别名：`/update` |
+| 98 | `/resume [session]` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 按 ID 或名称恢复对话，或打开会话选择器。后台会话会带 `bg` 标记出现在选择器中。从选择器或按 ID、名称恢复仍在运行的会话时，会打开那个会话：你的当前对话转入后台，本终端挂接到正在运行的会话。在空提示词处按 `←` 可返回 agent 视图，那里也会列出你刚离开的对话。v2.1.285 之前，Claude Code 会拒绝并让你用 `claude attach` 打开会话或先停止它。别名：`/continue` |
+| 99 | `/rewind` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 把对话和/或代码回退到之前的某个时点，或从选定的消息开始总结。请参阅检查点（checkpointing）。别名：`/checkpoint`、`/undo` |
+| 100 | `/stop` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 停止你已挂接的后台会话，或你以 peek 回复方式将此命令发送给的后台会话；会话记录（transcript）和任何 worktree 都会保留。只想分离而不停止，请用 `/exit` 或按 `←` |
+| 101 | `/subtask <task>` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 启动一个 fork 子代理：一个继承完整对话的后台子代理，在你继续工作的同时处理该任务。完成后其结果会返回本对话。要把对话复制到独立的后台会话，请改用 `/fork`。关闭 agent 视图时，`/subtask` 不可用，`/fork` 会改为启动 fork 子代理 |
+| 102 | `/workflows` | ![会话](https://img.shields.io/badge/Session-4A90D9?style=flat) | 打开工作流进度视图，查看、暂停、恢复或保存运行中和已完成的工作流 |
 
 捆绑技能（如 `/debug`）也可能出现在斜杠命令菜单中，但它们不是内置命令。
 
