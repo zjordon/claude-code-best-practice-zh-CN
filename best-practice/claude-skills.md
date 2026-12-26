@@ -1,6 +1,6 @@
 # 技能（skill）最佳实践
 
-![最后更新](https://img.shields.io/badge/Last_Updated-Dec%2025%2C%202026%2010:03%20AM%20PKT-white?style=flat&labelColor=555) ![版本](https://img.shields.io/badge/Claude_Code-v2.1.358-blue?style=flat&labelColor=555)<br>
+![最后更新](https://img.shields.io/badge/Last_Updated-Dec%2026%2C%202026%2010:02%20AM%20PKT-white?style=flat&labelColor=555) ![版本](https://img.shields.io/badge/Claude_Code-v2.1.358-blue?style=flat&labelColor=555)<br>
 [![已实现](https://img.shields.io/badge/Implemented-2ea44f?style=flat)](../implementation/claude-skills-implementation.md)
 
 Claude Code 技能（skill）——frontmatter 字段与官方内置技能。
