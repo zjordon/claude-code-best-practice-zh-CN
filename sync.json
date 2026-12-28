@@ -1,8 +1,8 @@
 {
   "upstream": "shanraisshan/claude-code-best-practice",
   "upstreamUrl": "https://github.com/shanraisshan/claude-code-best-practice",
-  "sha": "b2e884c5ba80373b558fb5a6aa3bb78ef71d0706",
-  "upstreamDate": "2026-12-26",
+  "sha": "a2e1be29a9568a2a8e49271e9c67d99677cde53f",
+  "upstreamDate": "2026-12-28",
   "claudeCodeVersion": "v2.1.358",
-  "syncedAt": "2026-12-27"
+  "syncedAt": "2026-12-29"
 }

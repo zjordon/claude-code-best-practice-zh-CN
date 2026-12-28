@@ -1,6 +1,6 @@
 # 命令最佳实践
 
-![最后更新](https://img.shields.io/badge/Last_Updated-Dec%2026%2C%202026%2011%3A03%20AM%20PKT-white?style=flat&labelColor=555) ![版本](https://img.shields.io/badge/Claude_Code-v2.1.358-blue?style=flat&labelColor=555)<br>
+![最后更新](https://img.shields.io/badge/Last_Updated-Dec%2028%2C%202026%2011%3A03%20AM%20PKT-white?style=flat&labelColor=555) ![版本](https://img.shields.io/badge/Claude_Code-v2.1.358-blue?style=flat&labelColor=555)<br>
 [![已实现](https://img.shields.io/badge/Implemented-2ea44f?style=flat)](../implementation/claude-commands-implementation.md)
 
 Claude Code 命令——frontmatter 字段与官方内置斜杠命令。
@@ -104,7 +104,7 @@ Claude Code 命令——frontmatter 字段与官方内置斜杠命令。
 | 57 | `/memory` | ![记忆](https://img.shields.io/badge/Memory-3498DB?style=flat) | 编辑 `CLAUDE.md` 文件、启用或禁用自动记忆、查看自动记忆条目 |
 | 58 | `/advisor [model\|off]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | advisor 已弃用，自 2027 年 1 月起将关闭。启用或禁用 advisor 工具，它在任务的关键时刻咨询第二个模型获取指引。接受 `fable`、`opus`、`sonnet` 或完整的模型 ID。`fable` 需要 Fable 访问权限 |
 | 59 | `/effort [level\|auto\|status\|ultracode [on\|off]]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 设置 effort 级别：`low` 到 `xhigh`、`max` 或 `auto`；`status` 打印当前级别。`ultracode` 或 `ultracode on` 为本会话开启 ultracode，`ultracode off` 关闭它；`ultracode` 键会持久保存。`max` 仅对当前会话生效。`on` 和 `off` 参数需要 Claude Code v2.1.284 或更高版本。如果在 Claude 工作时运行 `/effort`，请参阅新级别何时开始生效。v2.1.205 及以上版本支持在 `-p` 中使用 |
-| 60 | `/fast [on\|off]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 开关 Fast Mode。在 Claude 正在响应时运行，Claude Code 会立即切换 Fast Mode 而不等本轮结束，不过正在运行的那一轮仍按原速度完成。v2.1.242 之前，Claude Code 根据 feature flag 决定是中途执行该命令还是排队到本轮结束，在不拉取 feature flag 的会话中总是排队执行。在 `-p` 非交互模式下的可用性有限。 |
+| 60 | `/fast [on\|off]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 开关 Fast Mode，Claude 正在工作时也可以用。在 `-p` 非交互模式下的可用性有限。 |
 | 61 | `/model [model]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 切换 AI 模型并保存为新会话的默认值。对支持的模型，可用左右方向键调整 effort 级别。不带参数时打开选择器；在某一行上按 `s` 可仅对当前会话切换。请参阅新模型何时开始生效。v2.1.242 之前，它可以等待执行。使用 `-p` 时需传入模型参数，且不会保存为你的默认值；需要 v2.1.205 或更高版本 |
 | 62 | `/passes` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 与朋友分享一周免费的 Claude Code。仅当你的账户符合条件时可见 |
 | 63 | `/plan [open\|description]` | ![模型](https://img.shields.io/badge/Model-E67E22?style=flat) | 让 Claude 在开始工作前先写一份计划，可在计划模式（plan mode）或侧边栏中进行。传入可选的任务描述即可从该任务开始，例如 `/plan fix the auth bug`。要在侧边栏或编辑器中打开本会话的计划，请在本地终端会话中运行 `/plan open`。当 `/plan open` 使用你的编辑器时，Claude Code 也会开启计划模式 |
